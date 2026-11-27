@@ -109,6 +109,8 @@ in
   boot.zfs.forceImportRoot = false;
   networking.hostId = "cb3aedbe";
   networking.networkmanager.enable = true;
+  # Wired only: don't load the MT7921 Wi-Fi driver.
+  boot.blacklistedKernelModules = [ "mt7921e" ];
 
   services.fstrim.enable = true;
 
