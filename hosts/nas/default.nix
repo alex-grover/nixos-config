@@ -606,7 +606,9 @@ in
       bind-address-ipv4 = vpnIpv4;
       bind-address-ipv6 = vpnIpv6;
       download-dir = "/data/torrents/transmission/downloads";
-      incomplete-dir = "/data/torrents/transmission/incomplete";
+      # Download in place: the NixOS module bind-mounts incomplete-dir separately,
+      # so moving finished torrents out of it is a full copy that blocks the daemon.
+      incomplete-dir-enabled = false;
       ratio-limit = 0;
       ratio-limit-enabled = true;
       port-forwarding-enabled = false;
