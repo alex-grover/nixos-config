@@ -1,5 +1,7 @@
 {
   pkgs,
+  inputs,
+  system,
   ...
 }:
 {
@@ -9,11 +11,11 @@
 
   programs.pi-coding-agent = {
     enable = true;
-    package = pkgs.callPackage ../../pkgs/pi-coding-agent { };
+    package = inputs.pi.packages.${system}.default;
     extraPackages = [ pkgs.nodejs ];
     settings = {
       defaultProvider = "vercel-ai-gateway";
-      defaultModel = "anthropic/claude-opus-5.5";
+      defaultModel = "openai/gpt-6.2-sol-fast";
       defaultThinkingLevel = "high";
       packages = [
         "npm:pi-web-access@0.33.0"
