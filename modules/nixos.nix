@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   inputs,
   user,
   ...
@@ -15,9 +14,7 @@ in
   ];
 
   age.identityPaths = [ "/var/lib/agenix/identity.agekey" ];
-  age.secrets.rex-netrc.file = ../secrets/rex-netrc.age;
 
-  nix.settings.netrc-file = config.age.secrets.rex-netrc.path;
   services.rex.loginServer = {
     enable = true;
     tailscaleServe.enable = true;
