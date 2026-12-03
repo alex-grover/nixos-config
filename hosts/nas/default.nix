@@ -97,6 +97,7 @@ in
   security.acme = {
     acceptTerms = true;
     defaults.email = email;
+    defaults.keyType = "ec384";
     certs = lib.genAttrs [ "nas.alexgrover.me" photosDomain ] (_: {
       dnsProvider = "vercel";
       credentialFiles.VERCEL_API_TOKEN_FILE = config.age.secrets.vercel.path;
