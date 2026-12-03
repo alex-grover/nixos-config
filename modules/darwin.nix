@@ -24,6 +24,7 @@
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
     };
     mutableTaps = false;
+    autoMigrate = true;
     # Required by Homebrew, but not yet exported by nix-homebrew's launcher.
     extraEnv.HOMEBREW_ORIGINAL_BREW_FILE = "${config.nix-homebrew.defaultArm64Prefix}/bin/brew";
   };
