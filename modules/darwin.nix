@@ -29,13 +29,9 @@
     extraEnv.HOMEBREW_ORIGINAL_BREW_FILE = "${config.nix-homebrew.defaultArm64Prefix}/bin/brew";
   };
 
-  # Rex isn't packaged for macOS, so install it from its Sparkle appcast if it's
-  # missing; the app keeps itself up to date after that. Runs before the dock is
-  # configured so its tile resolves on first activation.
-  #
-  # NOT REPRODUCIBLE: this always installs whatever build is newest in the
-  # snapshot appcast at activation time. The version isn't pinned by
-  # flake.lock, and rolling back this config doesn't change the installed app.
+  # Install Rex if it's missing, before configuring its Dock tile. Sparkle takes
+  # care of later updates. The initial stable build is not pinned, and rolling
+  # back this config does not change the installed app.
   system.activationScripts.extraActivation.text =
     let
       installRex = pkgs.writeShellScript "install-rex" ''
@@ -46,9 +42,8 @@
         echo "installing Rex..." >&2
         tmp=$(mktemp -d)
         trap '/usr/bin/hdiutil detach -quiet "$tmp/mnt" 2>/dev/null || true; rm -rf "$tmp"' EXIT
-        url=$(/usr/bin/curl -fsSL https://blob.superlogical.com/public/rex-app/snapshot/appcast.xml \
-          | grep -o 'enclosure url="[^"]*"' | head -1 | cut -d'"' -f2)
-        /usr/bin/curl -fsSL -o "$tmp/rex.dmg" "$url"
+        /usr/bin/curl -fsSL -o "$tmp/rex.dmg" \
+          https://blob.superlogical.com/download/rex-app/stable/latest.dmg
         mkdir "$tmp/mnt"
         /usr/bin/hdiutil attach -quiet -nobrowse -readonly -noautoopen -mountpoint "$tmp/mnt" "$tmp/rex.dmg"
         /usr/bin/codesign --verify --deep --strict \
