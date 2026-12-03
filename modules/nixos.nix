@@ -14,7 +14,7 @@ in
     inputs.rex.nixosModules.default
   ];
 
-  age.identityPaths = [ "/home/${user}/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/var/lib/agenix/identity.agekey" ];
   age.secrets.rex-netrc.file = ../secrets/rex-netrc.age;
 
   nix.settings.netrc-file = config.age.secrets.rex-netrc.path;
