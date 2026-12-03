@@ -76,6 +76,7 @@
     enable = true;
     taps = builtins.attrNames config.nix-homebrew.taps;
     global.autoUpdate = false;
+    greedyCasks = true;
 
     casks = [
       "alcove"
