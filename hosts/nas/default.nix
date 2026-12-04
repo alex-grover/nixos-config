@@ -256,6 +256,8 @@ in
   };
 
   services.tailscale = {
+    # Remove this override once nixpkgs-unstable ships Tailscale 1.106.3 or newer.
+    package = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
     useRoutingFeatures = "server";
     extraSetFlags = [ "--accept-dns=false" ];
   };
