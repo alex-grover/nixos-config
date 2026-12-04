@@ -138,6 +138,7 @@ in
   xdg.configFile."kak/colors/monokai_extended.kak".source = ./kakoune/monokai_extended.kak;
 
   programs.gh.enable = true;
+  programs.gh-dash.enable = true;
 
   programs.git.enable = true;
 
