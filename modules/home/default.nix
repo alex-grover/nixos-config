@@ -145,6 +145,7 @@ in
     enable = true;
     defaultEditor = true;
     plugins = [
+      pkgs.kakounePlugins.auto-pairs-kak
       pkgs.kakounePlugins.kakoune-lsp
       jjGutter
     ];
@@ -158,6 +159,7 @@ in
       set-option global modelinefmt '{{mode_info}} %val{bufname} %val{cursor_line}:%val{cursor_char_column} {{context_info}}'
       jj-enable
       alias global jjb jj-blame-toggle
+      enable-auto-pairs
 
       hook global WinSetOption filetype=(javascript|typescript) %{
         lsp-enable-window
