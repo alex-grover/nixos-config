@@ -43,6 +43,7 @@
         };
 
         nixos = {
+          aarch64-linux = [ "pi" ];
           x86_64-linux = [ "nas" ];
         };
       };

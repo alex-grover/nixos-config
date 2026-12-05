@@ -21,15 +21,25 @@ in
     accounts.${user}.principals = [ "tailscale:hello@alexgrover.me" ];
   };
 
-  system.stateVersion = "25.11";
-
   time.timeZone = "America/New_York";
+
+  nix.gc.automatic = true;
 
   security.sudo.wheelNeedsPassword = false;
 
   services.openssh = {
     enable = true;
+    hostKeys = [
+      {
+        type = "mldsa44-ed25519";
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+      }
+    ];
     settings = {
+      KexAlgorithms = [
+        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
+      ];
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
@@ -38,17 +48,18 @@ in
     };
   };
 
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    # Remove this override once nixpkgs-unstable ships Tailscale 1.106.3 or newer.
+    package = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
+  };
 
   users = {
     mutableUsers = false;
     users.${user} = {
       isNormalUser = true;
       shell = pkgs.fish;
-      extraGroups = [
-        "wheel"
-        "transmission"
-      ];
+      extraGroups = [ "wheel" ];
       openssh.authorizedKeys.keys = builtins.attrValues keys.ssh;
     };
   };

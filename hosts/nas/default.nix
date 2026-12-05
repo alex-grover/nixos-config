@@ -88,6 +88,8 @@ in
     ./hardware-configuration.nix
   ];
 
+  system.stateVersion = "25.11";
+
   age.secrets.backup.file = ../../secrets/backup.age;
   age.secrets.smtp.file = ../../secrets/smtp.age;
   age.secrets.vercel.file = ../../secrets/vercel.age;
@@ -242,22 +244,7 @@ in
     };
   };
 
-  services.openssh = {
-    hostKeys = [
-      {
-        type = "mldsa44-ed25519";
-        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
-      }
-    ];
-    settings.KexAlgorithms = [
-      "mlkem768x25519-sha256"
-      "sntrup761x25519-sha512"
-    ];
-  };
-
   services.tailscale = {
-    # Remove this override once nixpkgs-unstable ships Tailscale 1.106.3 or newer.
-    package = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
     useRoutingFeatures = "server";
     extraSetFlags = [ "--accept-dns=false" ];
   };
@@ -609,6 +596,7 @@ in
   users.users.radarr.extraGroups = [ "transmission" ];
   users.users.sonarr.extraGroups = [ "transmission" ];
   users.users.${user}.extraGroups = [
+    "transmission"
     "radarr"
     "sonarr"
   ];

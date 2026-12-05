@@ -1,29 +1,10 @@
+{ pkgs, ... }:
 {
-  pkgs,
-  inputs,
-  system,
-  ...
-}:
-{
+  imports = [ ./pi-coding-agent.nix ];
+
   home.packages = [
     pkgs.spotify
   ];
-
-  programs.pi-coding-agent = {
-    enable = true;
-    package = inputs.pi.packages.${system}.default;
-    extraPackages = [ pkgs.nodejs ];
-    settings = {
-      defaultProvider = "vercel-ai-gateway";
-      defaultModel = "openai/gpt-6.2-sol-fast";
-      defaultThinkingLevel = "high";
-      packages = [
-        "npm:pi-web-access@0.33.0"
-      ];
-      theme = "dark";
-      tuiMode = "regular";
-    };
-  };
 
   programs.ssh = {
     enable = true;
@@ -39,11 +20,5 @@
 
   services.ssh-agent.enable = true;
 
-  home.file = {
-    ".agents/skills" = {
-      source = ../../skills;
-      recursive = true;
-    };
-    ".hushlogin".text = "";
-  };
+  home.file.".hushlogin".text = "";
 }
