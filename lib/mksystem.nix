@@ -24,7 +24,9 @@ let
 
   platformHomeModule = ../modules/home + "/${platform}.nix";
   hostHomeModule = ../modules/home + "/${name}.nix";
-  homeModules = [ ../modules/home ]
+  homeModules = [
+    ../modules/home
+  ]
   ++ nixpkgs.lib.optional (builtins.pathExists platformHomeModule) platformHomeModule
   ++ nixpkgs.lib.optional (builtins.pathExists hostHomeModule) hostHomeModule;
 in

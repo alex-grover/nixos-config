@@ -9,11 +9,10 @@
 let
   defaultDesktopOpener = if pkgs.stdenv.hostPlatform.isDarwin then "/usr/bin/open" else "";
 
-  jjGutter = pkgs.callPackage (pkgs.fetchFromGitHub {
-    owner = "alex-grover";
-    repo = "jj-gutter.kak";
-    rev = "b987a9ee097584fbff4d2e5bbf4771b017d4cafc";
-    hash = "sha256-KGEzlHXtRWmZk2EcJDJ5Y3ZyBJfkm5yiTkm0I7G5N2A=";
+  # Fetch during evaluation so Linux CI can evaluate the Darwin configurations.
+  jjGutter = pkgs.callPackage (builtins.fetchTarball {
+    url = "https://github.com/alex-grover/jj-gutter.kak/archive/b987a9ee097584fbff4d2e5bbf4771b017d4cafc.tar.gz";
+    sha256 = "sha256-KGEzlHXtRWmZk2EcJDJ5Y3ZyBJfkm5yiTkm0I7G5N2A=";
   }) { };
 
   nnnOpener = pkgs.writeShellScriptBin "nnn-opener" ''
