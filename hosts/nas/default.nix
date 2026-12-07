@@ -5,10 +5,10 @@
   pkgs,
   name,
   user,
+  email,
   ...
 }:
 let
-  email = "hello@alexgrover.me";
   shares = {
     media = "/data/media";
     torrents = "/data/torrents";
@@ -91,7 +91,6 @@ in
   system.stateVersion = "25.11";
 
   age.secrets.backup.file = ../../secrets/backup.age;
-  age.secrets.smtp.file = ../../secrets/smtp.age;
   age.secrets.vercel.file = ../../secrets/vercel.age;
   age.secrets.vpn.file = ../../secrets/vpn.age;
   age.secrets.zfs.file = ../../secrets/zfs.age;
@@ -116,21 +115,6 @@ in
   boot.blacklistedKernelModules = [ "mt7921e" ];
 
   services.fstrim.enable = true;
-
-  programs.msmtp = {
-    enable = true;
-    setSendmail = true;
-    accounts.default = {
-      auth = true;
-      tls = true;
-      tls_starttls = true;
-      host = "smtp.mail.me.com";
-      port = 587;
-      user = email;
-      passwordeval = "cat ${config.age.secrets.smtp.path}";
-      from = email;
-    };
-  };
 
   services.smartd = {
     enable = true;

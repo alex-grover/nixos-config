@@ -3,6 +3,7 @@
   inputs,
   system,
   user,
+  email,
   configPath,
   ...
 }:
@@ -265,7 +266,7 @@ in
     settings = {
       user = {
         name = "Alex Grover";
-        email = "hello@alexgrover.me";
+        inherit email;
       };
 
       signing = {

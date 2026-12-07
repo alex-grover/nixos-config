@@ -1,7 +1,9 @@
 {
+  config,
   pkgs,
   inputs,
   user,
+  email,
   ...
 }:
 let
@@ -14,11 +16,27 @@ in
   ];
 
   age.identityPaths = [ "/var/lib/agenix/identity.agekey" ];
+  age.secrets.smtp.file = ../secrets/smtp.age;
+
+  programs.msmtp = {
+    enable = true;
+    setSendmail = true;
+    accounts.default = {
+      auth = true;
+      tls = true;
+      tls_starttls = true;
+      host = "smtp.mail.me.com";
+      port = 587;
+      user = email;
+      passwordeval = "cat ${config.age.secrets.smtp.path}";
+      from = email;
+    };
+  };
 
   services.rex.loginServer = {
     enable = true;
     tailscaleServe.enable = true;
-    accounts.${user}.principals = [ "tailscale:hello@alexgrover.me" ];
+    accounts.${user}.principals = [ "tailscale:${email}" ];
   };
 
   time.timeZone = "America/New_York";

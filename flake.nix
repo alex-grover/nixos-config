@@ -33,6 +33,7 @@
     inputs@{ nixpkgs, ... }:
     let
       user = "alex";
+      email = "hello@alexgrover.me";
 
       platforms = {
         darwin = {
@@ -48,7 +49,14 @@
         };
       };
 
-      mkSystem = import ./lib/mksystem.nix { inherit nixpkgs inputs user; };
+      mkSystem = import ./lib/mksystem.nix {
+        inherit
+          nixpkgs
+          inputs
+          user
+          email
+          ;
+      };
       mkConfigurations = nixpkgs.lib.concatMapAttrs (
         system: hosts: nixpkgs.lib.genAttrs hosts (name: mkSystem { inherit name system; })
       );

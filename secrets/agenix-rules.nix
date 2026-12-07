@@ -11,6 +11,6 @@ in
 builtins.listToAttrs (
   map (s: {
     name = s;
-    value.publicKeys = builtins.attrValues keys.age;
+    value.publicKeys = [ keys.age.nas keys.age.work ] ++ (if s == "smtp.age" then [ keys.age.pi ] else [ ]);
   }) secrets
 )

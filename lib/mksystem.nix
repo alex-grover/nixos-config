@@ -2,6 +2,7 @@
   nixpkgs,
   inputs,
   user,
+  email,
 }:
 
 {
@@ -36,6 +37,7 @@ systemFunc {
       inputs
       name
       user
+      email
       configPath
       ;
   };
@@ -63,6 +65,7 @@ systemFunc {
           inputs
           system
           user
+          email
           configPath
           ;
       };
