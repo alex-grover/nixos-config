@@ -66,11 +66,7 @@ in
     };
   };
 
-  services.tailscale = {
-    enable = true;
-    # Remove this override once nixpkgs-unstable ships Tailscale 1.106.3 or newer.
-    package = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
-  };
+  services.tailscale.enable = true;
 
   users = {
     mutableUsers = false;
