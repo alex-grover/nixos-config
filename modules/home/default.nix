@@ -75,6 +75,7 @@ in
   home.packages = [
     inputs.agenix.packages.${system}.default
     pkgs.delta
+    pkgs.devenv
     pkgs.fd
     pkgs.marksman
     pkgs.ripgrep
