@@ -91,13 +91,6 @@ in
 
   programs.bat.enable = true;
 
-  programs.direnv = {
-    enable = true;
-    enableFishIntegration = true;
-    nix-direnv.enable = true;
-    silent = true;
-  };
-
   programs.eza = {
     enable = true;
     enableFishIntegration = true;
@@ -106,7 +99,10 @@ in
   programs.fish = {
     enable = true;
 
-    interactiveShellInit = "set fish_greeting";
+    interactiveShellInit = ''
+      set fish_greeting
+      devenv hook fish | source
+    '';
 
     functions = {
       cat = {
