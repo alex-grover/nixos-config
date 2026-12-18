@@ -68,6 +68,8 @@ let
   '';
 in
 {
+  imports = [ inputs.tangled.homeManagerModules.cli ];
+
   programs.home-manager.enable = true;
   home.stateVersion = "25.11";
   home.username = user;
@@ -133,12 +135,6 @@ in
   };
 
   xdg.configFile."kak/colors/monokai_extended.kak".source = ./kakoune/monokai_extended.kak;
-
-  programs.gh = {
-    enable = true;
-    settings.git_protocol = "ssh";
-  };
-  programs.gh-dash.enable = true;
 
   programs.git.enable = true;
 
@@ -365,6 +361,8 @@ in
       };
     };
   };
+
+  programs.tangled.enable = true;
 
   programs.zoxide = {
     enable = true;

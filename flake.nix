@@ -15,6 +15,8 @@
     pi.inputs.nixpkgs.follows = "nixpkgs";
     # Only used for x86_64-darwin; avoid fetching a second nixpkgs.
     pi.inputs.nixpkgs-darwin-x64.follows = "nixpkgs";
+    tangled.url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/cli-v0.1.0&shallow=1";
+    tangled.inputs.nixpkgs.follows = "nixpkgs";
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";

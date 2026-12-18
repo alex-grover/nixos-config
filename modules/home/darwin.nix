@@ -16,6 +16,11 @@
       IdentityFile = "~/.ssh/id_ed25519";
       UseKeychain = "yes";
     };
+    settings."tangled.org" = {
+      User = "git";
+      IdentityFile = "~/.ssh/id_mldsa44_ed25519";
+      IdentitiesOnly = "yes";
+    };
   };
 
   services.ssh-agent.enable = true;

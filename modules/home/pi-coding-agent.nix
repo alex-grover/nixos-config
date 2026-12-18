@@ -14,7 +14,7 @@
       defaultModel = "openai/gpt-6.2-sol-fast";
       defaultThinkingLevel = "high";
       packages = [
-        "npm:pi-web-access@0.33.0"
+        "npm:pi-web-access@0.49.0"
       ];
       theme = "dark";
       tuiMode = "regular";
